@@ -3,8 +3,7 @@ import Facebook from '../../assets/facebook.png'
 import Twitter from '../../assets/twitter.png'
 import Youtube from '../../assets/youtube.png'
 import Instagram from '../../assets/instagram.png'
-import Client from '../../assets/clients.png'
-import Client2 from '../../assets/miyags-logo.png'
+
 import emailjs from '@emailjs/browser';
 
 import './contact.css';
@@ -28,16 +27,7 @@ const Contact = () => {
   return (
     <section id="contactPage">
        
-        <div id="clients">
-           <h1 className="contactPageTitle">My Clients</h1>
-            <p className="clientDesc">I’ve had the privilege of working with a diverse range of clients, from small businesses to established brands. Each project is built on collaboration, clear communication, and a commitment to delivering results that exceed expectations. My goal is to turn my clients’ visions into impactful, functional, and visually engaging solutions.</p>
-        </div>
-        <div className="clientImgs">
-
-            <img src={Client} alt="" className="clientImg" />
-            <img src={Client2} alt="" className="clientImg" />
-    
-        </div>
+        
         <div id="contact">
             <h1 className="contactPageTitle">Contact Me</h1>
             <span className="contactDesc"> Ready to start your next project? Feel free to reach out! Whether you have a specific project in mind or just want to say hello, I'm here to help. 

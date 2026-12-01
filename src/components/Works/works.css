@@ -1,62 +1,233 @@
-#works {
-    margin: 0 auto;
-    min-height: calc(100vh - 4rem);
-    width: 100vw;
-    max-width: 60rem;
+
+.worksSection {
+    max-width: 1100px;
+    width: 100%;
+    margin: auto;
+    padding: 5rem 2rem;
+    color: white;
+}
+
+.worksHeading {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.worksTitle {
+    font-size: 2.7rem;
+    margin: 0.8rem 0;
+}
+
+.worksDesc {
+    display: block;
+    max-width: 750px;
+    margin: auto;
+    color: #aaa;
+    line-height: 1.8;
+}
+
+.projectsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.projectCard {
+    background: #171717;
+    border: 1px solid #303030;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.projectCard:hover {
+    transform: translateY(-6px);
+    border-color: #a78bfa;
+}
+
+.projectVisual {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+}
+
+.projectImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.projectCard:hover .projectImage {
+    transform: scale(1.05);
+}
+
+.projectPlaceholder {
+    height: 100%;
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 0 1rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #252035, #171717);
 }
 
-.worksTitle {
-    margin: 1rem 0;
-    font-size: 3rem;
-
+.projectPlaceholder.research {
+    background: linear-gradient(135deg, #193b43, #171717);
 }
 
-.worksDesc {
-    font-weight: 300;
-    font-size: 1rem;
-    max-width: 45rem;
+.projectPlaceholder span {
+    color: #a78bfa;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
 }
 
-.worksImgs {
+.projectPlaceholder h3 {
+    font-size: 1.5rem;
+    margin-top: 1rem;
+}
+
+.projectContent {
+    padding: 1.5rem;
+}
+
+.projectCategory {
+    color: #a78bfa;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.projectContent h3 {
+    margin: 0.8rem 0;
+    font-size: 1.25rem;
+}
+
+.projectContent > p {
+    color: #aaa;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    min-height: 100px;
+}
+
+.projectTechnologies {
     display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.projectTechnologies span {
+    background: #252035;
+    border: 1px solid #44365f;
+    color: #c4b5fd;
+    padding: 0.4rem 0.7rem;
+    border-radius: 5px;
+    font-size: 0.75rem;
+}
+
+.projectLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
     align-items: center;
-    justify-content: center;
-   
-    width: 100%;
-    max-width: 65rem;
+    margin-top: 1.5rem;
 }
 
-.worksImg {
-    object-fit: cover;
-    height: 20rem;
-    margin: 0.5rem;
-    border-radius: 8px;
-}
-.worksImg:hover {
-
-    transform: scale(1.04);
-    transition: transform 0.5s ease-in-out;
-   
+.projectLinks a {
+    color: #a78bfa;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
 }
 
-.workBtn {
-    margin: 3rem 0;
-    padding: 0.5rem 2.5rem;
-    border: none;
-    border-radius: 2rem;
-    background: white;
-    font-size: 1rem;
+.projectLinks a:hover {
+    color: white;
 }
 
-@media screen and (max-width: 585px) {
-    .worksImg {
-        height: 48vw;
+.projectStatus {
+    color: #86efac;
+    font-size: 0.85rem;
+}
+
+@media screen and (max-width: 700px) {
+    .worksSection {
+        padding: 4rem 1rem;
     }
-    
+
+    .worksTitle {
+        font-size: 2rem;
+    }
+
+    .projectsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .projectVisual {
+        height: 190px;
+    }
+
+    .projectContent > p {
+        min-height: auto;
+    }
 }
+
+
+.projectPlaceholder.travel {
+    background: linear-gradient(
+        135deg,
+        #164e63,
+        #0f172a,
+        #171717
+    );
+}
+
+.projectPlaceholder.travel span {
+    color: #67e8f9;
+}
+
+.projectGallery {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding: 10px 0;
+  scroll-snap-type: x mandatory;
+}
+
+.projectGalleryImage {
+  height: 280px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  border-radius: 12px;
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+.projectGallery {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  height: 280px;
+  padding: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: #f5f5f5;
+  scroll-snap-type: x mandatory;
+}
+
+.projectGalleryImage {
+  height: 100%;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 10px;
+  scroll-snap-align: start;
+  transition: transform 0.3s ease;
+}
+
+.projectGalleryImage:hover {
+  transform: scale(1.04);
+}
+

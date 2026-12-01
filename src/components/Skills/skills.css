@@ -1,73 +1,171 @@
-#skills {
-    overflow: hidden;
-    width: 100vw;
-    max-width: 65rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+
+.skillsSection {
+    max-width: 1100px;
+    width: 100%;
+    margin: auto;
+    padding: 5rem 2rem;
+    color: white;
+}
+
+.skillsHeading {
     text-align: center;
-    margin: 0 auto;
+    margin-bottom: 3rem;
+}
+
+.sectionSubtitle {
+    color: #a78bfa;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 3px;
 }
 
 .skillTitle {
-    font-size: 3rem;
-    font-weight: 600;
-    padding-top: 3rem;
-    margin-bottom: 1.5rem;
-
+    font-size: 2.7rem;
+    margin: 0.8rem 0;
 }
 
 .skillDesc {
-    font-weight: 300;
-    font-size: 1rem;
-    max-width: 50rem;
-    padding: 0 2rem;
+    display: block;
+    max-width: 750px;
+    margin: auto;
+    color: #aaa;
+    line-height: 1.8;
 }
 
-.skillBars {
-    margin: 1.5rem;
-    width: 100vw;
-    max-width: 80%;
-    text-align: left;
+.skillGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
 }
 
-.skillBar {
+.skillCard {
+    background: #171717;
+    border: 1px solid #303030;
+    padding: 2rem;
+    border-radius: 14px;
+    transition: 0.3s ease;
+}
+
+.skillCard:hover {
+    transform: translateY(-5px);
+    border-color: #a78bfa;
+}
+
+.skillCardHeader {
     display: flex;
-    margin: 1rem;
-    padding: 1.5rem 2rem;
-    border-radius: 0.5rem;
-    background: rgb(50, 50, 50);
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
 }
 
-.skillBarImg {
-    object-fit: cover;
-    height: 3rem;
-    width: 3rem;
-    margin-right: 2rem;
+.skillCardHeader img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
 }
 
-.skillBarText>p {
+.skillCardHeader h3 {
+    font-size: 1.2rem;
+}
+
+.skillCard > p {
+    color: #aaa;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+.skillTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.skillTag {
+    background: #252035;
+    border: 1px solid #44365f;
+    color: #c4b5fd;
+    padding: 0.45rem 0.8rem;
+    border-radius: 6px;
     font-size: 0.8rem;
-    font-weight: 200;
 }
 
-@media screen and (max-width:720px) {
-    .skillBarText>p {
-        font-size: 2vw;
-    }
-    
+.strengthHeading {
+    text-align: center;
+    margin: 5rem 0 2rem;
 }
 
-@media screen and (max-width:480px) {
-    .skillBarText>p {
-        font-size: 3vw;
+.strengthHeading h2 {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+}
+
+.strengthHeading p {
+    color: #aaa;
+}
+
+.strengthGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.strengthCard {
+    background: #171717;
+    border: 1px solid #303030;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.strengthCard:hover {
+    border-color: #a78bfa;
+    transform: translateY(-4px);
+}
+
+.strengthCard img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    margin-bottom: 1rem;
+}
+
+.strengthCard h3 {
+    font-size: 1rem;
+    margin-bottom: 0.7rem;
+}
+
+.strengthCard p {
+    color: #aaa;
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+@media screen and (max-width: 800px) {
+    .strengthGrid {
+        grid-template-columns: repeat(2, 1fr);
     }
-    .skillBarImg {
-        height: 2.25rem;
-        width: 2.25rem;
+}
+
+@media screen and (max-width: 600px) {
+    .skillsSection {
+        padding: 4rem 1rem;
     }
-    .skillBarText>h2 {
-        font-size: 5vw;
+
+    .skillTitle {
+        font-size: 2rem;
+    }
+
+    .skillGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .strengthGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .skillCard {
+        padding: 1.5rem;
     }
 }

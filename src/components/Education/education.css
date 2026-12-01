@@ -1,0 +1,80 @@
+
+.educationSection {
+    max-width: 1000px;
+    width: 100%;
+    margin: auto;
+    padding: 5rem 2rem;
+    color: white;
+}
+
+.educationTitle {
+    font-size: 2.5rem;
+    margin: 0.7rem 0 2.5rem;
+}
+
+.educationCard {
+    background: #171717;
+    border: 1px solid #303030;
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    transition: 0.3s ease;
+}
+
+.educationCard:hover {
+    border-color: #a78bfa;
+    transform: translateY(-4px);
+}
+
+.educationYear {
+    color: #a78bfa;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.educationCard h3 {
+    margin: 1rem 0 0.5rem;
+    font-size: 1.3rem;
+}
+
+.educationCard h4 {
+    color: #a78bfa;
+    margin-bottom: 0.5rem;
+}
+
+.educationCard p,
+.educationCard li {
+    color: #ccc;
+    line-height: 1.8;
+}
+
+.educationCard ul {
+    padding-left: 1.3rem;
+    margin-top: 1rem;
+}
+
+.educationCard a {
+    display: inline-block;
+    margin-top: 1rem;
+    color: #a78bfa;
+    text-decoration: none;
+}
+
+.educationCard a:hover {
+    text-decoration: underline;
+}
+
+@media screen and (max-width: 600px) {
+    .educationSection {
+        padding: 4rem 1rem;
+    }
+
+    .educationTitle {
+        font-size: 2rem;
+    }
+
+    .educationCard {
+        padding: 1.3rem;
+    }
+}
