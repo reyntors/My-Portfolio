@@ -1,55 +1,171 @@
-import React, {useRef} from 'react'
-import Facebook from '../../assets/facebook.png'
-import Twitter from '../../assets/twitter.png'
-import Youtube from '../../assets/youtube.png'
-import Instagram from '../../assets/instagram.png'
 
+import React, { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
+
+import Facebook from '../../assets/facebook.png';
+import Twitter from '../../assets/twitter.png';
+import Youtube from '../../assets/youtube.png';
+import Instagram from '../../assets/instagram.png';
 
 import './contact.css';
 
+const PHONE_NUMBER = 'YOUR_PHONE_NUMBER';
+const EMAIL_ADDRESS = 'YOUR_EMAIL_ADDRESS';
+
 const Contact = () => {
-    const form = useRef();
-    const sendEmail = (e) => {
-        e.preventDefault();
-    
-        emailjs.sendForm('service_gcqz87p', 'template_i7cyqet', form.current, '0p_N2zH_Jazw3Mzec')
-          .then((result) => {
-              console.log(result.text);
-              e.target.reset();
-              alert('Email has been sent!');
-            
-          }, (error) => {
-              console.log(error.text);
-          });
-      };
+  const form = useRef();
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState('');
+
+  const sendEmail = (e) => {
+    e.preventDefault();
+    setSending(true);
+    setStatus('');
+
+    emailjs
+      .sendForm(
+        'service_gcqz87p',
+        'template_i7cyqet',
+        form.current,
+        '0p_N2zH_Jazw3Mzec'
+      )
+      .then(() => {
+        setStatus('success');
+        form.current.reset();
+      })
+      .catch((error) => {
+        console.error('EmailJS error:', error);
+        setStatus('error');
+      })
+      .finally(() => {
+        setSending(false);
+      });
+  };
 
   return (
     <section id="contactPage">
-       
-        
-        <div id="contact">
-            <h1 className="contactPageTitle">Contact Me</h1>
-            <span className="contactDesc"> Ready to start your next project? Feel free to reach out! Whether you have a specific project in mind or just want to say hello, I'm here to help. 
-            <p>Let's collaborate and create something amazing together.</p>
-            </span>
-            
-            <form  className="contactForm" ref={form} onSubmit={sendEmail}>
-                <input type="text" name="your_name" className="name" placeholder='Your name' />
-                <input type="email" name="your_email" className="email" placeholder='Your email' />
-                <textarea className='msg' name="message"  rows="5" placeholder='Your message'></textarea>
-                <button type='submit' value='Send' className="submitBtn">Submit</button>
-                <div className="links">
-                    <img src={Facebook} alt="Facebook" className="link" />
-                    <img src={Twitter} alt="Twitter" className="link" />
-                    <img src={Youtube} alt="Youtube" className="link" />
-                    <img src={Instagram} alt="Instagram" className="link" />
-                </div>
-            </form>
-        </div>
-        
-    </section>
-  )
-}
+      <div id="contact">
+        <span className="sectionSubtitle">GET IN TOUCH</span>
 
-export default Contact
+        <h1 className="contactPageTitle">Let's Work Together</h1>
+
+        <p className="contactDesc">
+          Have a project in mind, a job opportunity, or just want to connect?
+          I'd love to hear from you. Feel free to reach out through any of
+          the contact details below.
+        </p>
+
+        <div className="contactContainer">
+
+          {/* Contact Information */}
+          <div className="contactInfo">
+            <h2>Contact Information</h2>
+
+            <p className="contactInfoDesc">
+              You can contact me directly through phone or email.
+              I'll be happy to discuss opportunities and collaborations.
+            </p>
+
+            <div className="contactInfoItem">
+              <div className="contactIcon">✉</div>
+              <div>
+                <span>Email Address</span>
+                <a href={`mailto:${EMAIL_ADDRESS}`}>
+                  {EMAIL_ADDRESS}
+                </a>
+              </div>
+            </div>
+
+            <div className="contactInfoItem">
+              <div className="contactIcon">☎</div>
+              <div>
+                <span>Phone Number</span>
+                <a href={`tel:${PHONE_NUMBER}`}>
+                  {PHONE_NUMBER}
+                </a>
+              </div>
+            </div>
+
+            <div className="contactSocials">
+              <a href="YOUR_FACEBOOK_URL" target="_blank" rel="noreferrer">
+                <img src={Facebook} alt="Facebook" />
+              </a>
+
+              <a href="YOUR_TWITTER_URL" target="_blank" rel="noreferrer">
+                <img src={Twitter} alt="Twitter" />
+              </a>
+
+              <a href="YOUR_YOUTUBE_URL" target="_blank" rel="noreferrer">
+                <img src={Youtube} alt="YouTube" />
+              </a>
+
+              <a href="YOUR_INSTAGRAM_URL" target="_blank" rel="noreferrer">
+                <img src={Instagram} alt="Instagram" />
+              </a>
+            </div>
+          </div>
+
+          {/* Contact Form */}
+          <form
+            className="contactForm"
+            ref={form}
+            onSubmit={sendEmail}
+          >
+            <h2>Send Me a Message</h2>
+
+            <input
+              type="text"
+              name="your_name"
+              placeholder="Your name"
+              required
+            />
+
+            <input
+              type="email"
+              name="your_email"
+              placeholder="Your email address"
+              required
+            />
+
+            <input
+              type="text"
+              name="subject"
+              placeholder="Subject"
+              required
+            />
+
+            <textarea
+              name="message"
+              rows="6"
+              placeholder="Tell me about your project or inquiry..."
+              required
+            />
+
+            {status === 'success' && (
+              <p className="formSuccess">
+                Your message has been sent successfully!
+              </p>
+            )}
+
+            {status === 'error' && (
+              <p className="formError">
+                Something went wrong. Please try again.
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="submitBtn"
+              disabled={sending}
+            >
+              {sending ? 'Sending...' : 'Send Message →'}
+            </button>
+          </form>
+
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Contact;
