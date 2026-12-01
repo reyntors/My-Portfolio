@@ -9,8 +9,8 @@ import Instagram from '../../assets/instagram.png';
 
 import './contact.css';
 
-const PHONE_NUMBER = 'YOUR_PHONE_NUMBER';
-const EMAIL_ADDRESS = 'YOUR_EMAIL_ADDRESS';
+const PHONE_NUMBER = '09811045399';
+const EMAIL_ADDRESS = 'reyntors2@gmail.com';
 
 const Contact = () => {
   const form = useRef();
@@ -116,14 +116,14 @@ const Contact = () => {
             <input
               type="text"
               name="your_name"
-              placeholder="Your name"
+              placeholder="Reynard Z. Torculas"
               required
             />
 
             <input
               type="email"
               name="your_email"
-              placeholder="Your email address"
+              placeholder="reyntors2@gmail.com"
               required
             />
 
